@@ -315,4 +315,39 @@ python main.py --dataset fashion_mnist --epochs 50 --batch-size 128
 
 ---
 
+## Overfitting Prevention
+
+### Required Tests
+- Train/test accuracy gap < 10%
+- Dropout impact verification
+- Early stopping on validation loss
+- Weight decay effectiveness test
+
+### Key Checks
+```python
+# Dropout prevents overfitting
+def dropout(a, keep_prob=0.8):
+    mask = np.random.binomial(1, keep_prob, a.shape) / keep_prob
+    return a * mask if training else a
+
+# L2 regularization in loss
+loss = cross_entropy_loss(predictions, targets)
+l2_penalty = (lambda_reg / 2) * sum(np.sum(w**2) for w in weights)
+total_loss = loss + l2_penalty
+
+# Early stopping
+if val_loss > best_val_loss:
+    patience_counter += 1
+    if patience_counter >= patience:
+        break
+```
+
+### Neural Network Overfitting Signs
+- Train accuracy >> test accuracy
+- Validation loss starts increasing
+- Very small train loss (memorization)
+- Gradients become very small (dying network)
+
+---
+
 ## Status: NOT STARTED
