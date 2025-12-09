@@ -227,6 +227,21 @@ param = param - lr * m_hat / (sqrt(v_hat) + epsilon)
 
 ---
 
+## Overfitting Prevention
+
+### Implemented Techniques
+- Train/validation/test split (90/10 + holdout)
+- Early stopping (patience=5, min_delta=0.001)
+- Dropout regularization (0.1-0.3)
+- L2 regularization in optimizers
+
+### Results
+- MNIST: Train ~99.2%, Test 98.18% (gap: ~1%)
+- Fashion-MNIST: Train ~91%, Test 89.01% (gap: ~2%)
+- Both within acceptable <10% gap
+
+---
+
 ## References
 
 - [Neural Networks and Deep Learning](http://neuralnetworksanddeeplearning.com/) - Michael Nielsen
