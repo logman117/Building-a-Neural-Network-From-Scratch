@@ -108,15 +108,18 @@ Input (784) -> Dense(512) -> ReLU -> Dropout(0.3)
 |   |-- network.py          # NeuralNetwork class
 |   +-- utils.py            # Data loading (MNIST, Fashion-MNIST)
 |-- tests/
-|   |-- test_activations.py # Forward/backward pass tests
-|   |-- test_layers.py      # Layer computation tests
-|   |-- test_losses.py      # Loss gradient tests
-|   |-- test_optimizers.py  # Optimizer step tests
-|   +-- test_network.py     # End-to-end training tests
-|-- results/
-|   +-- training_results.json
-|-- main.py                 # Training script
+|   |-- test_activations.py  # Forward/backward pass tests
+|   |-- test_layers.py       # Layer computation tests
+|   |-- test_losses.py       # Loss gradient tests
+|   |-- test_optimizers.py   # Optimizer step tests
+|   |-- test_network.py      # End-to-end training tests
+|   +-- test_overfitting.py  # Overfitting prevention tests
+|-- data/                    (gitignored)
+|-- results/                 (gitignored)
+|-- main.py                  # Training script
 |-- requirements.txt
+|-- .gitignore
+|-- LICENSE
 +-- README.md
 ```
 
@@ -139,7 +142,7 @@ python main.py
 
 ## Testing
 
-**131 tests** covering all components:
+**134 tests** covering all components:
 
 ```bash
 # Run all tests
